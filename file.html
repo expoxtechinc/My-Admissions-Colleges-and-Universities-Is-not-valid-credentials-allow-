@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fall 2027 Admissions & Financial Aid Tracker — Akin Sokpah</title>
+<style>
+:root{--navy:#10264a;--blue:#1d5fa7;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#dce3ed;--green:#18794e;--amber:#946200;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:18px}
+header{background:linear-gradient(135deg,#10264a,#1c4b7e);color:white;border-radius:16px;padding:24px}
+h1{font-size:clamp(23px,4vw,34px);margin:0 0 5px}
+header p{margin:4px 0;color:#e4edf8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:#ffffff1b;border:1px solid #ffffff26;border-radius:10px;padding:12px}
+.stat b{font-size:25px;display:block}
+.notice{background:#fff8e6;border:1px solid #f2d58a;border-radius:10px;padding:12px 14px;margin:14px 0;color:#664b00}
+.toolbar{display:grid;grid-template-columns:1fr 230px 180px;gap:10px;margin:16px 0}
+input,select,button{font:inherit;padding:11px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:var(--ink)}
+button{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:600}
+button.secondary{background:#e8eef7;color:#17365f}
+.school{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0;box-shadow:0 2px 5px #0b1d3610}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.school h2{font-size:17px;margin:0 0 4px}
+.meta{font-size:13px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.tag{font-size:12px;border-radius:30px;padding:4px 8px;background:#eef2f7;color:#40516b}
+.tag.warn{background:#fff3d6;color:#7b5300}
+.tag.good{background:#e7f6ee;color:#12623d}
+.tag.bad{background:#fdebea;color:#a32119}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.detail{background:#f8fafc;border-radius:8px;padding:9px 10px;font-size:13px}
+.detail strong{display:block;margin-bottom:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions a{color:#15579a;text-decoration:none;font-weight:700;font-size:13px}
+.actions a:hover{text-decoration:underline}
+.edit{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.edit select{font-size:13px;padding:7px;max-width:230px}
+.footer{color:var(--muted);font-size:12px;text-align:center;margin:22px 0}
+h3{margin:22px 0 8px}
+@media(max-width:700px){
+.wrap{padding:12px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.toolbar{grid-template-columns:1fr}
+.details{grid-template-columns:1fr}
+.top{display:block}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<h1>Fall 2027 Admissions Dashboard</h1>
+<p><b>Applicant:</b> Akin Sokpah · <b>Entry:</b> Fall 2027 · <b>Updated from Gmail:</b> December 19, 2026</p>
+<p>Admission portals, application progress, financial-aid forms, CSS fee-waiver requests, and deadlines.</p>
+<div class="stats">
+<div class="stat"><b id="total">0</b><span>Tracked institutions</span></div>
+<div class="stat"><b id="complete">0</b><span>Marked complete</span></div>
+<div class="stat"><b id="pending">0</b><span>Follow-ups / outstanding</span></div>
+<div class="stat"><b id="aidcount">0</b><span>Aid notes recorded</span></div>
+</div>
+</header>
+
+<div class="notice"><b>Privacy:</b> This dashboard includes official portal links and application/reference IDs, plus the Penn CSS waiver code. Temporary portal PINs and passwords are deliberately excluded. Never store passwords or temporary PINs in a shared HTML file.</div>
+
+<div class="toolbar">
+<input id="search" placeholder="Search university, reference ID, CSS, aid..." oninput="render()">
+<select id="filter" onchange="render()">
+<option value="all">All institutions</option>
+<option value="attention">Needs attention / follow-up</option>
+<option value="aid">Financial-aid notes</option>
+<option value="complete">Marked complete</option>
+<option value="incomplete">Incomplete / not confirmed</option>
+</select>
+<select id="sort" onchange="render()">
+<option value="name">Sort: A–Z</option>
+<option value="attention">Priority first</option>
+</select>
+</div>
+
+<div id="schools"></div>
+
+<h3>Key financial-aid records from Gmail</h3>
+<div class="school">
+<h2>CSS Profile waiver codes and decisions</h2>
+<div class="details">
+<div class="detail"><strong>University of Pennsylvania</strong>CSS fee-waiver code: <b>7FTC1</b> · Email received Dec 12, 2026.</div>
+<div class="detail"><strong>University of Rochester</strong>CSS requirement waived for now. If admitted, Rochester says it will provide a CSS waiver code.</div>
+<div class="detail"><strong>Washington and Lee</strong>Waiver request received. Decision comes with admission; submit CSS within one week of decision whether approved or not.</div>
+<div class="detail"><strong>University of Richmond</strong>Request submitted Dec 18. Richmond says it will contact only if approved; no penalty for late CSS submission if later requested.</div>
+<div class="detail"><strong>Rice University</strong>International fee-code request submitted Dec 15. Selected applicants notified by end-February; no interim status updates.</div>
+<div class="detail"><strong>Colby College</strong>Request temporarily fulfills CSS requirement. RD waiver decision due by April 1, 2027.</div>
+<div class="detail"><strong>Smith College</strong>Request sent Dec 19; auto-reply says 24–48 business hours for a response.</div>
+<div class="detail"><strong>Cornell / Connecticut College</strong>Cornell says no CSS alternative and no international fee waiver. Connecticut College says CSS is required, no fee waiver, and no alternative.</div>
+</div>
+</div>
+
+<div class="school">
+<h2>Other financial-aid alternatives and confirmations</h2>
+<ul>
+<li><b>Oberlin:</b> ISAFA and International Income Documentation received; portal marks both financial forms completed.</li>
+<li><b>Kenyon:</b> International Financial Aid Application received; Kenyon explicitly says no additional information is required for need-based aid.</li>
+<li><b>Amherst:</b> ISFAA alternative request received; ISFAA is treated as equivalent to CSS. Upload via financial-aid portal when credentials/instructions are available.</li>
+<li><b>Harvard:</b> Alternate Financial Aid Application submitted; Harvard says receipt cannot be confirmed until after an admission decision.</li>
+<li><b>Johns Hopkins:</b> ISFAA sent; financial-aid case #00685069 opened and is awaiting review.</li>
+<li><b>Wesleyan:</b> ISFAA and parent income documents emailed; confirm portal receipt.</li>
+<li><b>Vanderbilt:</b> ISFAA must be submitted inside MyAppVU after login; paper version is not accepted.</li>
+<li><b>Washington University in St. Louis:</b> CSS waiver granted and ISFAA received (per prior portal update).</li>
+<li><b>Dartmouth:</b> Prior portal update indicated CSS waived and ISFAA received; College Board outage notice says do not resubmit unless specifically requested.</li>
+<li><b>Columbia:</b> CSS Profile required; no alternative was confirmed. Its Dec 10 email said to wait while College Board CSS/IDOC services were unavailable.</li>
+<li><b>Duke:</b> CSS alternative request sent Dec 18; automated reply estimated up to five business days.</li>
+</ul>
+</div>
+
+<div class="notice"><b>Urgent application item:</b> Yale email dated Dec 13 says your Coalition application was received but the required Yale Coalition Supplement was still missing. Yale Record ID: 514235229. The email warns the application will not be considered until the supplement is submitted.</div>
+
+<div class="footer">This tracker is compiled from Gmail messages and portal details you supplied in ChatGPT through Dec 19, 2026. A message confirming application receipt does not necessarily mean every checklist item or financial-aid document is complete. Recheck each live portal before deadlines.</div>
+</main>
+
+<script>
+const schools = [
+{"name":"Amherst College","url":"https://admission.amherst.edu/manage/login","portal":"Application and financial-aid portal","status":"Complete","note":"ISFAA alternative request received; portal instructions/ISFAA upload completed per prior portal update.","aid":""},
+{"name":"Bowdoin College","url":"https://admissions.bowdoin.edu/account/login","portal":"Applicant status portal","status":"Submitted / check portal","note":"CSS/aid follow-up not confirmed in reviewed email set.","aid":""},
+{"name":"Bates College","url":"https://apply.bates.edu/account/login","portal":"Applicant status portal","status":"Submitted / check portal","note":"Application received; financial-aid documents previously reported submitted.","aid":""},
+{"name":"Carleton College","url":"https://go.carleton.edu/status","portal":"Portal credentials email received","status":"Submitted / check checklist","note":"Email confirms Fall 2027 Regular Decision application; Certification of Finances required for international applicants.","aid":""},
+{"name":"Colby College","url":"https://admissions.colby.edu/apply/status","portal":"Applicant status portal","status":"Submitted / aid request received","note":"CSS fee-waiver request temporarily fulfills CSS requirement; RD waiver decision due by April 1, 2027.","aid":"CSS request received; temporarily satisfies requirement"},
+{"name":"Colgate University","url":"https://www.colgate.edu/admission-aid","portal":"Admissions / aid page; portal access to confirm","status":"Recruitment email only; Scoir action reminder","note":"Email received was recruitment/information; Scoir reminder says check application completion steps. Confirm submission/portal separately.","aid":""},
+{"name":"Columbia University","url":"https://apply.college.columbia.edu/SUA/login","portal":"Applicant portal","status":"Submitted / aid pending","note":"Columbia Student ID C005132889. Email says CSS Profile required; no alternative application. College Board CSS/IDOC outage noted Dec 10; aid deadline Feb 15, 2027.","aid":"CSS Profile required; no alternative confirmed"},
+{"name":"Connecticut College","url":"https://admission.conncoll.edu/portal/status","portal":"Applicant status portal","status":"Submitted / verify CSS","note":"Camel Number 00513864. Official email says CSS Profile required; no fee waiver and no alternative accepted. VFS form required for non-U.S. citizens.","aid":"CSS required; no waiver/alternative"},
+{"name":"Cornell University","url":"https://admissions.cornell.edu/applicant-portal","portal":"Applicant portal","status":"Submitted / aid pending","note":"Cornell response: international applicants generally not eligible for CSS fee waiver; Cornell does not distribute codes and does not accept CSS alternatives.","aid":"No international waiver / no ISFAA alternative"},
+{"name":"Dartmouth College","url":"https://apply.dartmouth.edu/status/","portal":"Applicant status portal","status":"Submitted / checklist previously complete","note":"CAID 50536559. College Board outage email says do not resubmit unless specifically requested; prior portal record says CSS waived and ISFAA received.","aid":"CSS waived; ISFAA received (per prior portal update)"},
+{"name":"Davidson College","url":"https://admission.davidson.edu/","portal":"Applicant portal","status":"Submitted / follow checklist","note":"Portal previously showed missing items; CSS waiver and International Financial Verification were previously received. Check current checklist for peer recommendation/English item.","aid":"CSS waived; international verification received"},
+{"name":"Denison University","url":"https://connect.denison.edu/portal/status","portal":"Applicant portal credentials email received","status":"Application received Dec 19","note":"Temporary PIN intentionally not stored in this dashboard. English-proficiency waiver request emailed Dec 19; await decision.","aid":""},
+{"name":"Duke University","url":"https://admiss.ugrad.duke.edu/apply/status","portal":"Applicant status portal","status":"Submitted / aid alternative request sent","note":"Duke CSS alternative request sent Dec 18; automated reply says response may take up to 5 business days. Portal password reset email received Dec 18.","aid":"CSS alternative request awaiting response"},
+{"name":"Grinnell College","url":"https://admission.grinnell.edu/","portal":"Applicant portal","status":"Complete (per prior portal update)","note":"English proficiency waiver granted; test-optional. Financial-aid checklist previously reported complete.","aid":"CSS/aid status per portal; English waiver granted"},
+{"name":"Hamilton College","url":"https://www.hamilton.edu/admission","portal":"Admissions page; confirm portal link","status":"Scoir action reminder; verify completion","note":"Scoir email Dec 18 says additional application steps may be required (supplemental questions, school official/recommenders).","aid":""},
+{"name":"Harvard University","url":"https://apply.college.harvard.edu/account/login","portal":"Applicant portal","status":"Submitted / aid submitted","note":"Reference 730454594. Alternate Financial Aid Application submitted Dec 12. Harvard says it cannot confirm receipt until after admission decision; will request missing items if needed.","aid":"Alternate financial-aid application submitted"},
+{"name":"Johns Hopkins University","url":"https://apply.jhu.edu/","portal":"Admissions portal page","status":"Submitted / aid case open","note":"ISFAA submitted as CSS alternative; financial-aid case 00685069 opened Dec 11. Await confirmation and portal checklist update.","aid":"ISFAA sent; case #00685069 pending"},
+{"name":"Kenyon College","url":"https://admissions.kenyon.edu/apply/status","portal":"Applicant portal","status":"Complete (portal confirms all listed items received)","note":"International Financial Aid Application completed Dec 18; Kenyon says no additional information required for need-based aid. Writing scholarship application submitted; portfolio due Jan 22, 2027.","aid":"Need-based aid application received; no more documents required"},
+{"name":"Middlebury College","url":"https://admissions.middlebury.edu/status","portal":"Applicant portal credentials email received","status":"Application submitted / check checklist","note":"Portal credentials email received Dec 19; September entry preference noted. Temporary PIN intentionally not stored.","aid":""},
+{"name":"Northeastern University","url":"https://apply.northeastern.edu/portal/app_status","portal":"Application Status Check","status":"Submitted / checklist follow-up","note":"Declaration and Certification of Finances submitted Dec 18. English proficiency waiver request received Dec 19. Official transcript receipt queried Dec 19; awaiting response.","aid":""},
+{"name":"Northwestern University","url":"https://ugadmission.northwestern.edu/apply/status","portal":"Applicant status portal","status":"Complete (per prior portal update)","note":"Financial-aid document upload confirmation received Dec 17; prior portal checklist reported all required admission materials received.","aid":""},
+{"name":"Princeton University","url":"https://apply.princeton.edu/status","portal":"Applicant status portal","status":"Complete (per prior portal update)","note":"Admission checklist and financial-aid application previously reported complete.","aid":"Financial-aid application submitted"},
+{"name":"Reed College","url":"https://apply.reed.edu/portal/app_status","portal":"Application Status Portal","status":"Portal credentials email received","note":"Application status portal credentials received Dec 18; check checklist to confirm all materials. Temporary PIN intentionally not stored.","aid":""},
+{"name":"Rice University","url":"https://riceadmission.rice.edu/status","portal":"Rice Admission Student Portal","status":"Submitted / aid fee-code request pending","note":"Applicant ID 205911981. CSS international fee-code request submitted Dec 15; Rice says selected applicants notified by email by end of February; no interim updates. Application fee status previously queried.","aid":"CSS fee-code request submitted; outcome end-February"},
+{"name":"Skidmore College","url":"https://admissions.skidmore.edu/status","portal":"Applicant portal","status":"Application received / scholarship submitted","note":"Porter-Wachenheim Scholarship application submitted Dec 19. Check any outstanding admission materials in portal. Temporary PIN intentionally not stored.","aid":""},
+{"name":"Smith College","url":"https://apply.smith.edu/apply/status","portal":"Applicant status portal","status":"Application submitted / CSS waiver request pending","note":"Application portal access email received Dec 18; interview requested. CSS fee-waiver request sent Dec 19; Student Financial Services auto-reply says response in 24–48 business hours.","aid":"CSS fee-waiver request submitted"},
+{"name":"St. John's College","url":"https://www.sjc.edu/admission","portal":"Admissions page / portal access to confirm","status":"Submitted / aid clarification pending","note":"Email thread about international financial-aid requirements and outstanding College Official Report; follow portal checklist.","aid":""},
+{"name":"Syracuse University","url":"https://undergraduate.admissions.go.syr.edu/apply/status","portal":"Applicant portal","status":"Application received / checklist to confirm","note":"Portal activation email received Dec 18. Scoir reminder also says confirm any remaining supplemental/recommender steps.","aid":""},
+{"name":"Tufts University","url":"https://ugrad.admissions.tufts.edu/account/login","portal":"Applicant status portal","status":"Submitted / aid docs previously received","note":"Prior portal update: ISFAA received Dec 8; parent foreign tax return listed as awaiting.","aid":"ISFAA received; parent tax document outstanding per prior update"},
+{"name":"University of Pennsylvania","url":"https://key.admissions.upenn.edu/portal/applicant_status","portal":"Applicant status portal","status":"Submitted / CSS code received","note":"Penn CSS Profile fee-waiver code: 7FTC1 (email dated Dec 12, 2026). Penn SRFS ISFAA-alternative inquiry case 00803848; no approval/alternative confirmation in reviewed response.","aid":"CSS waiver code 7FTC1"},
+{"name":"University of Richmond","url":"https://connect.richmond.edu/account/login","portal":"Spider Portal","status":"Application complete for preliminary review","note":"Portal shows admission materials received, English proficiency waived, Certification of Financial Responsibility received with $0. CSS waiver request submitted Dec 18. Richmond says if competitive, CSS will be requested and fee waiver issued; no penalty for late submission.","aid":"CSS waiver request submitted; await only if approved"},
+{"name":"University of Rochester","url":"https://admissions.enrollment.rochester.edu/account/login","portal":"Applicant status portal","status":"Submitted / interview scheduled","note":"CSS Profile requirement waived at this time (Dec 7). If admitted, Rochester will provide CSS waiver code. Alumni interview with Malachi Horsangchai scheduled Dec 19, 2026.","aid":"CSS requirement waived now; code after admission"},
+{"name":"Vanderbilt University","url":"https://myappvu.vanderbilt.edu/apply/status","portal":"MyAppVU portal","status":"Submitted / ISFAA instructions received","note":"Reference 556151840. Financial-aid director instructed that ISFAA must be completed through MyAppVU after portal credentials are received; no paper ISFAA accepted.","aid":"ISFAA must be completed inside MyAppVU"},
+{"name":"Washington and Lee University","url":"https://access.wlu.edu/apply/status","portal":"Applicant portal","status":"Application received / CSS waiver request pending","note":"CSS fee-waiver request received Dec 16; no further action now. Decision with admission decision. Then submit CSS within one week, whether waiver approved or not.","aid":"CSS waiver request received; decision with admission"},
+{"name":"Washington University in St. Louis","url":"https://pathway.wustl.edu/account/login","portal":"Pathway applicant portal","status":"Complete (per prior portal update)","note":"CSS waiver granted and ISFAA received Dec 7; prior portal reported admission checklist complete.","aid":"CSS waiver granted; ISFAA received"},
+{"name":"Wesleyan University","url":"https://admission.wesleyan.edu/wescheck","portal":"WesCheck portal","status":"Submitted / ISFAA emailed","note":"Reference 160679873. ISFAA and supporting parent income documents emailed Dec 9; check portal/confirmation for receipt.","aid":"ISFAA emailed; receipt to verify"},
+{"name":"Williams College","url":"https://myadmission.williams.edu/account/login","portal":"My Williams portal","status":"Submitted / aid follow-up sent","note":"Prior portal showed admission materials received and no SAT/ACT. Financial-aid guidance request sent Dec 11; check current aid checklist.","aid":"Aid inquiry sent; response to verify"},
+{"name":"EARTH University – Mastercard Foundation","url":"https://www.earth.ac.cr/","portal":"Official university / scholarship site","status":"Research/application tracking","note":"Mastercard Foundation undergraduate scholarship route; verify current cycle and eligibility on official site.","aid":""},
+{"name":"African Leadership University","url":"https://alueducation.formtitan.com/ftproject/alurwapply/register","portal":"Application registration","status":"Application tracking","note":"Prior application process noted; check required notarized ID and national exam transcript.","aid":""},
+{"name":"Oberlin College & Conservatory","url":"https://connect.oberlin.edu/account/login","portal":"Applicant portal","status":"Complete for preliminary review / aid forms completed","note":"Oberlin ID T01459437. Portal: application, school report, transcript and teacher recommendation received. International Financial Declaration and International Income Documentation completed; ISAFA received Dec 18. English proficiency exemption still needs portal/email confirmation if not already updated.","aid":"ISAFA received as CSS alternative; forms completed"},
+{"name":"Colorado College","url":"https://www.coloradocollege.edu/admission/","portal":"Admissions page / portal access to confirm","status":"Scoir action reminder; verify completion","note":"Scoir reminder Dec 18 says supplemental questions, school official/recommenders may still need attention; confirm in Scoir before assuming application is complete.","aid":""},
+{"name":"College of the Holy Cross","url":"https://www.holycross.edu/admissions-aid","portal":"Admissions page / portal access to confirm","status":"Scoir action reminder; verify completion","note":"Scoir reminder Dec 18 says supplemental questions, school official/recommenders may still need attention; confirm in Scoir before assuming application is complete.","aid":""},
+{"name":"Yale University","url":"https://apps.admissions.yale.edu/apply/","portal":"Yale applicant portal","status":"INCOMPLETE — supplement required","note":"Yale Record ID 514235229. Email Dec 13 says Coalition application submitted but required Yale Coalition Supplement not completed; application will not be considered until supplement is submitted.","aid":""},
+{"name":"Ashesi University","url":"https://ashesi.dreamapply.com/","portal":"Ashesi applicant portal","status":"Application submitted; invoice outstanding","note":"Application submitted Dec 19. Invoice #AF-16612191226 received; application payment appears required to proceed. Fee-waiver request emailed Dec 19; awaiting response.","aid":"Application fee waiver request sent"}
+];
+
+const options=["Not checked","Submitted / check portal","Awaiting materials","Complete","Awaiting decision","Accepted","Waitlisted","Rejected","Deferred"];
+
+function getState(i){
+ try{
+  const saved=localStorage.getItem("fall27_status_"+i);
+  if(saved)return saved;
+ }catch(e){}
+ const raw=schools[i].status||"";
+ if(/complete/i.test(raw))return "Complete";
+ if(/incomplete|awaiting materials|outstanding/i.test(raw))return "Awaiting materials";
+ return "Submitted / check portal";
+}
+
+function setState(i,v){
+ try{localStorage.setItem("fall27_status_"+i,v)}catch(e){}
+ render();
+}
+
+function isAttention(s){
+ return /incomplete|awaiting|pending|follow|verify|check|outstanding|not confirmed|action reminder/i.test(s.status+" "+s.note+" "+s.aid);
+}
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const f=document.getElementById("filter").value;
+ const sort=document.getElementById("sort").value;
+
+ let arr=schools.map((s,i)=>({...s,i,state:getState(i)}))
+ .filter(s=>(s.name+" "+s.note+" "+s.aid+" "+s.status).toLowerCase().includes(q));
+
+ if(f==="attention")arr=arr.filter(s=>isAttention(s));
+ if(f==="aid")arr=arr.filter(s=>s.aid);
+ if(f==="complete")arr=arr.filter(s=>/complete/i.test(s.state));
+ if(f==="incomplete")arr=arr.filter(s=>!/complete|awaiting decision|accepted|waitlisted|rejected|deferred/i.test(s.state)||isAttention(s));
+
+ arr.sort((a,b)=>sort==="attention"?(Number(isAttention(b))-Number(isAttention(a))||a.name.localeCompare(b.name)):a.name.localeCompare(b.name));
+
+ document.getElementById("total").textContent=schools.length;
+ document.getElementById("complete").textContent=schools.filter((s,i)=>/complete/i.test(getState(i))).length;
+ document.getElementById("pending").textContent=schools.filter(isAttention).length;
+ document.getElementById("aidcount").textContent=schools.filter(s=>s.aid).length;
+
+ document.getElementById("schools").innerHTML=arr.map(s=>{
+  const aid=s.aid?`<div class="detail"><strong>Financial-aid / CSS status</strong>${esc(s.aid)}</div>`:"";
+  return `<article class="school">
+   <div class="top">
+    <div><h2>${esc(s.name)}</h2><div class="meta">${esc(s.portal)}</div></div>
+    <span class="tag ${isAttention(s)?'warn':(/complete/i.test(s.state)?'good':'')}">${esc(s.state)}</span>
+   </div>
+   <div class="tags">
+    <span class="tag">${esc(s.status)}</span>
+    ${s.aid?'<span class="tag warn">Aid item tracked</span>':''}
+   </div>
+   <div class="details">
+    <div class="detail"><strong>Portal / current note</strong>${esc(s.note)}</div>
+    ${aid}
+   </div>
+   <div class="actions">
+    <a href="${escAttr(s.url)}" target="_blank" rel="noopener noreferrer">Open official portal / admissions page ↗</a>
+   </div>
+   <div class="edit">
+    <label class="meta" for="state${s.i}">My tracker status:</label>
+    <select id="state${s.i}" onchange="setState(${s.i},this.value)">
+     ${options.map(o=>`<option ${o===s.state?'selected':''}>${o}</option>`).join("")}
+    </select>
+   </div>
+  </article>`;
+ }).join("")||"<p>No matching institutions.</p>";
+}
+
+function esc(x){
+ return String(x||"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function escAttr(x){return esc(x)}
+
+render();
+</script>
+</body>
+</html>
